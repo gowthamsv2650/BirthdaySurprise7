@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balloon Pop Game 🎈</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffd6e8);
+overflow:hidden;
+height:100vh;
+text-align:center;
+}
+
+h1{
+margin-top:20px;
+color:white;
+font-size:42px;
+}
+
+#score{
+font-size:24px;
+margin-top:10px;
+color:white;
+font-weight:bold;
+}
+
+#gameArea{
+position:relative;
+width:100%;
+height:85vh;
+overflow:hidden;
+}
+
+.balloon{
+position:absolute;
+width:70px;
+height:90px;
+border-radius:50%;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:35px;
+animation:floatUp linear forwards;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+bottom:-20px;
+left:50%;
+width:2px;
+height:25px;
+background:white;
+transform:translateX(-50%);
+}
+
+@keyframes floatUp{
+
+from{
+transform:translateY(100vh);
+}
+
+to{
+transform:translateY(-150vh);
+}
+
+}
+
+#message{
+
+display:none;
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+width:80%;
+
+max-width:500px;
+
+}
+
+#message h2{
+
+color:#ff3366;
+margin-bottom:15px;
+
+}
+
+button{
+
+margin-top:20px;
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:30px;
+
+background:#ff3366;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎈 Pop All The Balloons 🎈</h1>
+
+<div id="score">
+Score : 0 / 20
+</div>
+
+<div id="gameArea"></div>
+
+<div id="message">
+
+<h2>🎉 Congratulations 🎉</h2>
+
+<p>
+
+You popped every balloon! ❤️
+
+I hope your birthday is filled with endless happiness, beautiful memories, laughter and lots of love.
+
+Thank you for being such an amazing person.
+
+Happy Birthday once again! 🎂🎈💖
+
+</p>
+
+<button onclick="location.href='home.html'">
+🏠 Back to Home
+</button>
+
+</div>
+
+<script>
+
+const game=document.getElementById("gameArea");
+
+const scoreText=document.getElementById("score");
+
+let score=0;
+
+const emojis=["🎈","🎈","🎈","🎉","💖"];
+
+function createBalloon(){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+b.style.left=Math.random()*90+"vw";
+
+b.style.background=
+"hsl("+Math.random()*360+",80%,65%)";
+
+b.style.animationDuration=
+(5+Math.random()*5)+"s";
+
+b.onclick=function(){
+
+score++;
+
+scoreText.innerHTML="Score : "+score+" / 20";
+
+b.remove();
+
+if(score==20){
+
+document.getElementById("message").style.display="block";
+
+}
+
+};
+
+game.appendChild(b);
+
+setTimeout(()=>{
+
+if(b.parentNode){
+
+b.remove();
+
+}
+
+},10000);
+
+}
+
+for(let i=0;i<20;i++){
+
+setTimeout(createBalloon,i*500);
+
+}
+
+</script>
+
+</body>
+</html>
